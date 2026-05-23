@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gowtham F - Full Stack PHP Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* Bounce Animation */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        /* Rotate Animation */
+        @keyframes spin360 {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Wobble Animation */
+        @keyframes wobble {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px) rotate(-5deg);
+            }
+            50% {
+                transform: translateX(10px) rotate(5deg);
+            }
+            75% {
+                transform: translateX(-5px) rotate(-2.5deg);
+            }
+        }
+
+        /* Swing Animation */
+        @keyframes swing {
+            0% {
+                transform: rotate(0deg) translateY(0);
+            }
+            25% {
+                transform: rotate(5deg) translateY(-5px);
+            }
+            50% {
+                transform: rotate(0deg) translateY(-10px);
+            }
+            75% {
+                transform: rotate(-5deg) translateY(-5px);
+            }
+            100% {
+                transform: rotate(0deg) translateY(0);
+            }
+        }
+
+        /* Heartbeat Animation */
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Flip Animation */
+        @keyframes flip {
+            0% {
+                transform: perspective(400px) rotateY(0);
+            }
+            100% {
+                transform: perspective(400px) rotateY(360deg);
+            }
+        }
+
+        /* Zoom In Animation */
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Slide Up Animation */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Wiggle Animation */
+        @keyframes wiggle {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-3deg);
+            }
+            50% {
+                transform: rotate(3deg);
+            }
+            75% {
+                transform: rotate(-3deg);
+            }
+        }
+
+        /* Pulse Animation */
+        @keyframes pulse-scale {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 0.8;
+            }
+        }
+
+        /* Wave Animation */
+        @keyframes wave {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* Blink Animation */
+        @keyframes blink {
+            0%, 49%, 100% {
+                opacity: 1;
+            }
+            50%, 99% {
+                opacity: 0.3;
+            }
+        }
+
+        /* Color Shift Animation */
+        @keyframes colorShift {
+            0% {
+                color: #3b82f6;
+            }
+            50% {
+                color: #764ba2;
+            }
+            100% {
+                color: #3b82f6;
+            }
+        }
+
+        /* Tilt Animation */
+        @keyframes tilt {
+            0%, 100% {
+                transform: perspective(500px) rotateX(0) rotateY(0);
+            }
+            25% {
+                transform: perspective(500px) rotateX(10deg) rotateY(-10deg);
+            }
+            50% {
+                transform: perspective(500px) rotateX(-10deg) rotateY(10deg);
+            }
+            75% {
+                transform: perspective(500px) rotateX(5deg) rotateY(-5deg);
+            }
+        }
+
+        /* Slide and Fade Animation */
+        @keyframes slideAndFade {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Animation Classes */
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .animate-fade-in-down {
+            animation: fadeInDown 0.6s ease-out;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 0.6s ease-out;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .animate-glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .animate-bounce {
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .animate-spin {
+            animation: spin360 2s linear infinite;
+        }
+
+        .animate-wobble {
+            animation: wobble 0.8s ease-in-out infinite;
+        }
+
+        .animate-swing {
+            animation: swing 2s ease-in-out infinite;
+        }
+
+        .animate-heartbeat {
+            animation: heartbeat 1.3s ease-in-out infinite;
+        }
+
+        .animate-flip {
+            animation: flip 1s ease-in-out infinite;
+        }
+
+        .animate-zoom-in {
+            animation: zoomIn 0.5s ease-out;
+        }
+
+        .animate-slide-up {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .animate-wiggle {
+            animation: wiggle 0.6s ease-in-out infinite;
+        }
+
+        .animate-pulse {
+            animation: pulse-scale 2s ease-in-out infinite;
+        }
+
+        .animate-wave {
+            animation: wave 2s linear infinite;
+        }
+
+        .animate-blink {
+            animation: blink 1.4s infinite;
+        }
+
+        .animate-color-shift {
+            animation: colorShift 3s ease-in-out infinite;
+        }
+
+        .animate-tilt {
+            animation: tilt 3s ease-in-out infinite;
+        }
+
+        .animate-slide-fade {
+            animation: slideAndFade 0.6s ease-out;
+        }
+
+        /* 3D Image Container */
+        .image-3d {
+            perspective: 1000px;
+        }
+
+        .image-3d-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease-out;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .image-3d:hover .image-3d-inner {
+            transform: rotateY(15deg) rotateX(-10deg);
+        }
+
+        .image-3d-content {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-3d-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(0, 0, 0, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .image-3d img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Skill badge animation */
+        .skill-badge {
+            transition: all 0.3s ease;
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            animation: heartbeat 0.6s ease;
+        }
+
+        /* Experience card */
+        .experience-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .experience-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+            animation: slideAndFade 0.5s ease;
+        }
+
+        /* Project card */
+        .project-card {
+            transition: all 0.3s ease;
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+            animation: bounce 0.8s ease-out;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            pointer-events: none;
+        }
+
+        .project-card:hover::before {
+            left: 100%;
+        }
+
+        /* Scroll reveal animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.6s ease-out;
+        }
+
+        /* Navigation */
+        nav {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.7);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #3b82f6, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            animation: wave 0.6s ease;
+        }
+
+        .nav-link:hover {
+            animation: wiggle 0.5s ease;
+        }
+
+        /* Button animations */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            animation: bounce 0.6s ease;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-primary:active {
+            animation: pulse-scale 0.3s ease;
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #3b82f6, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: colorShift 4s ease-in-out infinite;
+        }
+
+        /* Section spacing */
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        section h2 {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        /* Stats counter animation */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .stats-number {
+            animation: countUp 2s ease-out;
+        }
+
+        /* Social icons animation */
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-5px) scale(1.1) rotate(5deg);
+            animation: swing 0.6s ease;
+        }
+
+        .social-icon:active {
+            animation: heartbeat 0.5s ease;
+        }
+
+        /* Timeline */
+        .timeline-item {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #764ba2);
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #e0e7ff;
+        }
+
+        /* Pulse animation for CTA */
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(59, 130, 246, 0);
+            }
+        }
+
+        .pulse-glow {
+            animation: pulse-glow 2s infinite;
+        }
+
+        /* Loading animation for intersection observer */
+        @keyframes shimmerLoad {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        /* Fade in from sides */
+        @keyframes fadeInSides {
+            0% {
+                opacity: 0;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Stagger animation helper */
+        @keyframes stagger {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Icon spin animation */
+        @keyframes spinIcon {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Badge pop animation */
+        @keyframes pop {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Enhanced certifications with animations */
+        .certification-card {
+            animation: slideUp 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .certification-card:hover {
+            animation: swing 0.5s ease;
+            transform: translateY(-5px);
+        }
+
+        /* Stats counter styling */
+        .stats-card {
+            animation: slideUp 0.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .stats-card:hover {
+            animation: bounce 0.8s ease;
+            transform: scale(1.05);
+        }
+
+        /* Animated divider */
+        .divider {
+            animation: slideRight 0.8s ease-out;
+        }
+
+        @keyframes slideRight {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        /* Badge entrance animation */
+        .badge-animate {
+            animation: pop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Icon animation hover */
+        .icon-hover:hover {
+            animation: spinIcon 0.8s ease-in-out;
+        }
+
+        /* Responsive mobile animations */
+        @media (max-width: 768px) {
+            .animate-float {
+                animation: none;
+            }
+            
+            .animate-tilt {
+                animation: none;
+            }
+
+            .image-3d:hover .image-3d-inner {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <span class="gradient-text text-2xl font-bold">GF</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-blue-600">Home</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-blue-600">About</a>
+                    <a href="#experience" class="nav-link text-gray-700 hover:text-blue-600">Experience</a>
+                    <a href="#projects" class="nav-link text-gray-700 hover:text-blue-600">Projects</a>
+                    <a href="#skills" class="nav-link text-gray-700 hover:text-blue-600">Skills</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600">Contact</a>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-40 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 via-white to-purple-50 overflow-hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Left content -->
+                <div class="animate-fade-in-up space-y-6">
+                    <h1 class="text-5xl md:text-6xl font-bold leading-tight">
+                        Hi, I'm <span class="gradient-text">Gowtham F</span>
+                    </h1>
+                    <p class="text-xl text-gray-600">
+                        Full Stack PHP Developer crafting beautiful, scalable web solutions
+                    </p>
+                    <p class="text-gray-700 leading-relaxed max-w-xl">
+                        Junior full-stack developer proficient in Laravel, PHP, and MySQL, with hands-on experience in Django and real-time IoT solutions. Passionate about building production-grade applications that make an impact.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-6">
+                        <a href="#contact" class="btn-primary px-8 py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition">
+                            Get In Touch
+                        </a>
+                        <a href="#projects" class="px-8 py-3 border-2 border-blue-600 text-blue-600 rounded-lg font-semibold hover:bg-blue-50 transition">
+                            View My Work
+                        </a>
+                    </div>
+                    <div class="flex gap-6 pt-6">
+                        <a href="https://linkedin.com/in/gowtham4k" target="_blank" class="social-icon w-12 h-12 rounded-full bg-gray-100 text-gray-700 hover:bg-blue-600 hover:text-white">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/GOWTHAM4K" target="_blank" class="social-icon w-12 h-12 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="mailto:fgowtham4k@gmail.com" class="social-icon w-12 h-12 rounded-full bg-gray-100 text-gray-700 hover:bg-red-600 hover:text-white">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 3D Image -->
+                <div class="animate-fade-in-down hidden md:flex justify-center items-center perspective">
+                    <div class="image-3d w-full max-w-md h-auto">
+                        <div class="image-3d-inner">
+                            <div class="image-3d-content flex items-center justify-center relative overflow-hidden">
+                                <img src="./Untitled design.png" alt="Gowtham F" class="w-full h-auto object-contain">
+                                <div class="absolute top-0 right-0 w-24 h-24 bg-white/10 rounded-full blur-3xl"></div>
+                                <div class="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">About Me</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mb-12"></div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="scroll-reveal bg-gradient-to-br from-blue-50 to-blue-100 p-8 rounded-xl hover:shadow-lg transition">
+                    <div class="text-4xl font-bold gradient-text mb-3">1.5+</div>
+                    <p class="text-gray-700 font-semibold">Years of Learning</p>
+                    <p class="text-gray-600 text-sm mt-2">Continuous growth in web development</p>
+                </div>
+                <div class="scroll-reveal bg-gradient-to-br from-purple-50 to-purple-100 p-8 rounded-xl hover:shadow-lg transition" style="animation-delay: 0.2s">
+                    <div class="text-4xl font-bold gradient-text mb-3">5+</div>
+                    <p class="text-gray-700 font-semibold">Live Projects</p>
+                    <p class="text-gray-600 text-sm mt-2">Production-grade applications</p>
+                </div>
+                <div class="scroll-reveal bg-gradient-to-br from-pink-50 to-pink-100 p-8 rounded-xl hover:shadow-lg transition" style="animation-delay: 0.4s">
+                    <div class="text-4xl font-bold gradient-text mb-3">30+</div>
+                    <p class="text-gray-700 font-semibold">Technologies</p>
+                    <p class="text-gray-600 text-sm mt-2">Diverse tech stack expertise</p>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-50 to-purple-50 p-8 md:p-12 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6">My Journey</h3>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    I'm a passionate full-stack developer with a strong foundation in backend development using PHP and Laravel. Currently working at Airlight/Naveen Alarm Systems, I specialize in building real-time enterprise and IoT-based web applications.
+                </p>
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    My journey started with learning the fundamentals of programming, and I've grown to develop production-grade solutions including a bidirectional fire-detection and monitoring platform deployed across 4-5 live sites monitoring 4,000+ devices.
+                </p>
+                <p class="text-gray-700 leading-relaxed">
+                    I'm constantly pushing the boundaries of what's possible with web technologies, focusing on scalability, performance, and user experience. Whether it's designing database schemas or building interactive UIs with React, I bring a comprehensive approach to every project.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Experience</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mb-12"></div>
+
+            <div class="space-y-6">
+                <!-- Experience 1 -->
+                <div class="scroll-reveal experience-card bg-white p-8 rounded-xl">
+                    <div class="flex flex-col md:flex-row justify-between md:items-start gap-4 mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Software Engineer / Full-Stack Developer</h3>
+                            <p class="text-blue-600 font-semibold mt-2">Airlight/Naveen Alarm Systems</p>
+                        </div>
+                        <span class="inline-block bg-blue-100 text-blue-700 px-4 py-2 rounded-lg font-semibold text-sm whitespace-nowrap">Aug '25 — Present</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Chennai, India</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex gap-3">
+                            <span class="text-blue-600 font-bold">•</span>
+                            <span>Working on real-time enterprise and IoT-based web applications using PHP, Laravel, and MySQL</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-blue-600 font-bold">•</span>
+                            <span>Designing and developing backend modules, database schemas, and business logic for multiple internal systems</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-blue-600 font-bold">•</span>
+                            <span>Managing ERP, document management, sales quotation, and attendance platforms</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Experience 2 -->
+                <div class="scroll-reveal experience-card bg-white p-8 rounded-xl" style="animation-delay: 0.2s">
+                    <div class="flex flex-col md:flex-row justify-between md:items-start gap-4 mb-4">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-900">Full Stack Developer Intern</h3>
+                            <p class="text-blue-600 font-semibold mt-2">Nitroware Technologies Pvt Ltd</p>
+                        </div>
+                        <span class="inline-block bg-purple-100 text-purple-700 px-4 py-2 rounded-lg font-semibold text-sm whitespace-nowrap">Feb '24 — Mar '24</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Coimbatore, Tamil Nadu, India</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Developed a Django-based CRM application using MySQL</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Implemented Django models, views, templates, and core CRUD functionalities</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-purple-600 font-bold">•</span>
+                            <span>Gained practical exposure to MVC architecture and database-driven web applications</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Projects</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mb-12"></div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="scroll-reveal project-card bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 relative">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center text-white text-2xl">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">IoT Fire Detection System</h3>
+                            <p class="text-blue-600 text-sm">Production</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Deployed across 4–5 live sites, monitoring approximately 4,000 fire detectors and manual call points. Implemented bidirectional control and real-time dashboards.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <p class="text-sm text-gray-700"><span class="font-semibold">Features:</span> Real-time monitoring, alerting, historical logs, device management</p>
+                        <p class="text-sm text-gray-700"><span class="font-semibold">Impact:</span> Monitors 4,000+ devices across multiple locations</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">PHP Laravel</span>
+                        <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">MySQL</span>
+                        <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">REST APIs</span>
+                        <span class="bg-blue-200 text-blue-800 px-3 py-1 rounded-full text-sm font-semibold">IoT</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="scroll-reveal project-card bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 relative" style="animation-delay: 0.2s">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-16 h-16 bg-purple-600 rounded-lg flex items-center justify-center text-white text-2xl">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-gray-900">Enterprise Systems</h3>
+                            <p class="text-purple-600 text-sm">Aug '25</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6 leading-relaxed">
+                        Suite of internal systems including E-Commerce & ERP, Document Management, Sales Quotation, and Attendance Management.
+                    </p>
+                    <div class="space-y-3 mb-6">
+                        <p class="text-sm text-gray-700"><span class="font-semibold">Systems:</span> ERP, DMS, Sales, Attendance</p>
+                        <p class="text-sm text-gray-700"><span class="font-semibold">Features:</span> Product management, document handling, quotation generation</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-purple-200 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">PHP</span>
+                        <span class="bg-purple-200 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">Laravel</span>
+                        <span class="bg-purple-200 text-purple-800 px-3 py-1 rounded-full text-sm font-semibold">MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Skills & Expertise</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mb-12"></div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Backend Skills -->
+                <div class="scroll-reveal">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Backend Development</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">PHP & Laravel</span>
+                                <span class="text-blue-600 font-bold">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">Node.js & Express</span>
+                                <span class="text-blue-600 font-bold">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">Python & Django</span>
+                                <span class="text-blue-600 font-bold">70%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">REST APIs & Databases</span>
+                                <span class="text-blue-600 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frontend Skills -->
+                <div class="scroll-reveal" style="animation-delay: 0.2s">
+                    <h3 class="text-2xl font-bold mb-6 text-gray-900">Frontend & Tools</h3>
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">React & JavaScript</span>
+                                <span class="text-blue-600 font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">HTML5 & CSS3</span>
+                                <span class="text-blue-600 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">MySQL & PostgreSQL</span>
+                                <span class="text-blue-600 font-bold">80%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <div class="flex justify-between mb-2">
+                                <span class="font-semibold text-gray-800">Git & DevTools</span>
+                                <span class="text-blue-600 font-bold">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-gradient-to-r from-blue-600 to-purple-600 h-2 rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technology Badges -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold mb-8 text-gray-900">Technologies & Tools</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-blue-200 p-4 rounded-lg text-center hover:border-blue-600">
+                        <p class="font-semibold text-gray-800">PHP</p>
+                        <p class="text-sm text-gray-600">Backend</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-purple-200 p-4 rounded-lg text-center hover:border-purple-600" style="animation-delay: 0.1s">
+                        <p class="font-semibold text-gray-800">Laravel</p>
+                        <p class="text-sm text-gray-600">Framework</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-pink-200 p-4 rounded-lg text-center hover:border-pink-600" style="animation-delay: 0.2s">
+                        <p class="font-semibold text-gray-800">React</p>
+                        <p class="text-sm text-gray-600">Frontend</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-green-200 p-4 rounded-lg text-center hover:border-green-600" style="animation-delay: 0.3s">
+                        <p class="font-semibold text-gray-800">MySQL</p>
+                        <p class="text-sm text-gray-600">Database</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-yellow-200 p-4 rounded-lg text-center hover:border-yellow-600" style="animation-delay: 0.4s">
+                        <p class="font-semibold text-gray-800">Node.js</p>
+                        <p class="text-sm text-gray-600">Runtime</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-orange-200 p-4 rounded-lg text-center hover:border-orange-600" style="animation-delay: 0.5s">
+                        <p class="font-semibold text-gray-800">Git</p>
+                        <p class="text-sm text-gray-600">Version Control</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-blue-200 p-4 rounded-lg text-center hover:border-blue-600" style="animation-delay: 0.6s">
+                        <p class="font-semibold text-gray-800">Django</p>
+                        <p class="text-sm text-gray-600">Framework</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-red-200 p-4 rounded-lg text-center hover:border-red-600" style="animation-delay: 0.7s">
+                        <p class="font-semibold text-gray-800">Firebase</p>
+                        <p class="text-sm text-gray-600">Backend-as-a-Service</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-indigo-200 p-4 rounded-lg text-center hover:border-indigo-600" style="animation-delay: 0.8s">
+                        <p class="font-semibold text-gray-800">PostgreSQL</p>
+                        <p class="text-sm text-gray-600">Database</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-cyan-200 p-4 rounded-lg text-center hover:border-cyan-600" style="animation-delay: 0.9s">
+                        <p class="font-semibold text-gray-800">REST APIs</p>
+                        <p class="text-sm text-gray-600">Architecture</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-teal-200 p-4 rounded-lg text-center hover:border-teal-600" style="animation-delay: 1s">
+                        <p class="font-semibold text-gray-800">Android</p>
+                        <p class="text-sm text-gray-600">Mobile Dev</p>
+                    </div>
+                    <div class="scroll-reveal skill-badge bg-white border-2 border-lime-200 p-4 rounded-lg text-center hover:border-lime-600" style="animation-delay: 1.1s">
+                        <p class="font-semibold text-gray-800">IoT</p>
+                        <p class="text-sm text-gray-600">Specialization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 gradient-text">Certifications</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mb-12"></div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="scroll-reveal bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-lg border-l-4 border-blue-600">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-blue-600"><i class="fas fa-certificate"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-900">Python Course</h3>
+                            <p class="text-blue-600 font-semibold">EduPrep</p>
+                            <p class="text-sm text-gray-600">Jun '23</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-lg border-l-4 border-purple-600" style="animation-delay: 0.1s">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-purple-600"><i class="fas fa-certificate"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-900">Android App Development</h3>
+                            <p class="text-purple-600 font-semibold">CodSoft</p>
+                            <p class="text-sm text-gray-600">Aug '24</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-lg border-l-4 border-green-600" style="animation-delay: 0.2s">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-green-600"><i class="fas fa-certificate"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-900">Android Course</h3>
+                            <p class="text-green-600 font-semibold">EduPrep</p>
+                            <p class="text-sm text-gray-600">Nov '24</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="scroll-reveal bg-gradient-to-br from-orange-50 to-red-50 p-6 rounded-lg border-l-4 border-orange-600" style="animation-delay: 0.3s">
+                    <div class="flex items-start gap-4">
+                        <div class="text-3xl text-orange-600"><i class="fas fa-certificate"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-900">Enterprise Document Management</h3>
+                            <p class="text-orange-600 font-semibold">Nitroware Technologies Pvt Ltd</p>
+                            <p class="text-sm text-gray-600">May '25</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-900 via-purple-900 to-purple-800 text-white relative overflow-hidden">
+        <!-- Background elements -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-400/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <h2 class="text-4xl font-bold mb-4">Let's Work Together</h2>
+            <div class="w-20 h-1 bg-gradient-to-r from-blue-400 to-purple-400 mb-12"></div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="animate-fade-in-up space-y-8">
+                    <p class="text-lg text-blue-100 leading-relaxed">
+                        I'm always interested in hearing about new projects and opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/10 rounded-lg flex items-center justify-center text-blue-300">
+                                <i class="fas fa-phone text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Phone</p>
+                                <a href="tel:+916385879955" class="text-blue-100 hover:text-white transition">+91 6385879955</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/10 rounded-lg flex items-center justify-center text-blue-300">
+                                <i class="fas fa-envelope text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Email</p>
+                                <a href="mailto:fgowtham4k@gmail.com" class="text-blue-100 hover:text-white transition">fgowtham4k@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-white/10 rounded-lg flex items-center justify-center text-blue-300">
+                                <i class="fas fa-map-marker-alt text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-semibold">Location</p>
+                                <p class="text-blue-100">India</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-6 border-t border-white/10">
+                        <p class="text-sm text-blue-200 mb-4 font-semibold">Follow Me</p>
+                        <div class="flex gap-4">
+                            <a href="https://linkedin.com/in/gowtham4k" target="_blank" class="social-icon w-12 h-12 rounded-full bg-white/10 text-white hover:bg-blue-500">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com/GOWTHAM4K" target="_blank" class="social-icon w-12 h-12 rounded-full bg-white/10 text-white hover:bg-gray-700">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://twitter.com" target="_blank" class="social-icon w-12 h-12 rounded-full bg-white/10 text-white hover:bg-blue-400">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="animate-fade-in-up" style="animation-delay: 0.2s">
+                    <form class="space-y-6" id="contactForm">
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Name</label>
+                            <input type="text" placeholder="Your Name" class="w-full px-6 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Email</label>
+                            <input type="email" placeholder="your@email.com" class="w-full px-6 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Subject</label>
+                            <input type="text" placeholder="Project or Inquiry" class="w-full px-6 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-3">Message</label>
+                            <textarea placeholder="Your message here..." rows="5" class="w-full px-6 py-3 rounded-lg bg-white/10 border border-white/20 text-white placeholder-white/50 focus:outline-none focus:border-blue-400 focus:bg-white/20 transition resize-none" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-primary w-full px-8 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg font-semibold hover:from-blue-600 hover:to-purple-600 transition">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-400">© 2024 Gowtham F. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#home" class="text-gray-400 hover:text-white transition">Home</a>
+                    <a href="#about" class="text-gray-400 hover:text-white transition">About</a>
+                    <a href="#projects" class="text-gray-400 hover:text-white transition">Projects</a>
+                    <a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll offset for fixed nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+        // 3D Image Effect on Mouse Move
+        const image3dContainer = document.querySelector('.image-3d');
+        if (image3dContainer) {
+            document.addEventListener('mousemove', (e) => {
+                const mouseX = (e.clientX / window.innerWidth) - 0.5;
+                const mouseY = (e.clientY / window.innerHeight) - 0.5;
+                
+                const image3dInner = image3dContainer.querySelector('.image-3d-inner');
+                image3dInner.style.transform = `
+                    rotateX(${mouseY * 20}deg) 
+                    rotateY(${mouseX * 20}deg)
+                `;
+            });
+        }
+
+        // Navbar scroll effect
+        let lastScrollTop = 0;
+        const navbar = document.querySelector('nav');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 50) {
+                navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+            
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+
+        // Counter animation
+        const animateCounter = (element, target, duration = 2000) => {
+            let current = 0;
+            const increment = target / (duration / 16);
+            
+            const counter = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + '+';
+                    clearInterval(counter);
+                } else {
+                    element.textContent = Math.floor(current) + '+';
+                }
+            }, 16);
+        };
+
+        // Initialize counters when in view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.animated) {
+                    entry.target.animated = true;
+                    const target = parseInt(entry.target.textContent);
+                    animateCounter(entry.target, target);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll('.stats-number').forEach(el => {
+            statsObserver.observe(el);
+        });
+
+        // Add stagger animation delay to elements
+        document.querySelectorAll('.scroll-reveal').forEach((el, index) => {
+            if (!el.style.animationDelay) {
+                el.style.animationDelay = `${index * 0.1}s`;
+            }
+        });
+
+        // Animated skill bars on scroll
+        const skillBars = document.querySelectorAll('.bg-gradient-to-r');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.animated) {
+                    entry.target.animated = true;
+                    const width = entry.target.style.width;
+                    entry.target.style.width = '0%';
+                    setTimeout(() => {
+                        entry.target.style.transition = 'width 1.5s ease-out';
+                        entry.target.style.width = width;
+                    }, 100);
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        skillBars.forEach(bar => {
+            skillObserver.observe(bar);
+        });
+
+        // Add hover glow effect to cards
+        document.querySelectorAll('.experience-card, .project-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 20px 50px rgba(59, 130, 246, 0.4)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '';
+            });
+        });
+
+        // Smooth scroll with easing for progress bars
+        document.querySelectorAll('[style*="width:"]').forEach(progressBar => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'slideUp 0.8s ease-out forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(progressBar.parentElement);
+        });
+
+        // Add click animation to buttons
+        document.querySelectorAll('.btn-primary, a[href*="#"]').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: absolute;
+                    border-radius: 50%;
+                    background: rgba(255, 255, 255, 0.5);
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                if (this.style.position === 'static' || !this.style.position) {
+                    this.style.position = 'relative';
+                }
+                
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+            });
+        });
+
+        // Add CSS animation for ripple effect
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Parallax effect on scroll
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('[class*="image-3d"]').forEach(el => {
+                const scrollPosition = window.pageYOffset;
+                el.style.transform = `translateY(${scrollPosition * 0.1}px)`;
+            });
+        });
+
+        // Element fade and slide on scroll
+        const revealElements = document.querySelectorAll('.scroll-reveal');
+        window.addEventListener('scroll', () => {
+            revealElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementBottom = element.getBoundingClientRect().bottom;
+                
+                if (elementTop < window.innerHeight * 0.8 && elementBottom > 0) {
+                    element.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
